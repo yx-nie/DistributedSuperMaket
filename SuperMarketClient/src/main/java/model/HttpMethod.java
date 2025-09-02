@@ -1,4 +1,6 @@
 package model;
 
-public class HttpMethod {
+public enum HttpMethod {
+    POST,
+    GET,
 }

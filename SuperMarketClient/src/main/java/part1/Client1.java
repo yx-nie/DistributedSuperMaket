@@ -1,9 +1,9 @@
 package part1;
 
-import io.swagger.models.auth.In;
+//import io.swagger.models.auth.In;
 import model.LogStderr;
 import org.apache.commons.cli.*;
-import org.checkerframework.checker.units.qual.A;
+//import org.checkerframework.checker.units.qual.A;
 
 import java.io.IOException;
 import java.text.ParseException;
@@ -16,11 +16,11 @@ public class Client1 {
     protected static final Integer RUNNING_HOURS = 1;
     protected static String IPAddress;
     protected static Integer maxStores;
-    protected static Integer numOfCustomerPerStore = 10;
-    protected static Integer maxItemId = 10;
+    protected static Integer numOfCustomerPerStore = 1000;
+    protected static Integer maxItemId = 100000;
     protected static Integer numPurchases = 60;
     protected static Integer numItemsPerPurchase = 5;
-    protected static String date = "2025-03-03";
+    protected static String date = "2025-05-01";
 
     public static void main(String[] args) throws InterruptedException {
         parseCMD(args);
@@ -127,6 +127,11 @@ public class Client1 {
         } catch (org.apache.commons.cli.ParseException e) {
             e.printStackTrace();
             formatter.printHelp("utility-name", options);
+            System.exit(1);
+        }
+
+        if (!isValidCli(cmd)) {
+            System.out.println("Invalid Input Parameters, Please Start Again!");
             System.exit(1);
         }
 

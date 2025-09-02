@@ -53,7 +53,7 @@ public class SingleThread implements Runnable{
     @Override
     public void run() {
         Integer storeSuccessPurchase = 0;
-        String url = "https://" + this.IPAddress + ":8080/SuperMarketServer_1_0_SNAPSHOT_war";
+        String url = "http://" + this.IPAddress + ":8080/SuperMarketServer_1_0_SNAPSHOT_war";
         PurchaseApi apiInstance = new PurchaseApi();
         apiInstance.getApiClient().setBasePath(url);
 
